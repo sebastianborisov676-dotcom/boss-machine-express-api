@@ -1,0 +1,22 @@
+# Node.js dependencies
+node_modules/
+
+# Generated frontend files
+public/js/bundle.js
+public/js/bundle.js.map
+
+# Windows downloaded-file metadata
+*:Zone.Identifier
+
+# macOS metadata
+.DS_Store
+
+# Environment variables and secrets
+.env
+.env.*
+
+# Log files
+*.log
+
+# Temporary files
+*.tmp
