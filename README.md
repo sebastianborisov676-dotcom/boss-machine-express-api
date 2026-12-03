@@ -1,5 +1,54 @@
 # Boss Machine
 
+## Development Progress
+
+A RESTful API development project using Node.js and Express, based on Codecademy's Boss Machine starter application.
+
+### Completed
+
+- [x] Configure the Express server on port 4001
+- [x] Add CORS and JSON body-parsing middleware
+- [x] Mount the API router at `/api`
+- [x] Serve the frontend and static assets through Express
+- [x] Implement GET `/api/minions`
+- [x] Implement GET `/api/minions/:minionId`
+- [x] Implement POST `/api/minions`
+- [x] Implement PUT `/api/minions/:minionId`
+- [x] Implement DELETE `/api/minions/:minionId`
+- [x] Manually test Minions CRUD through the frontend
+
+### Remaining Tasks
+
+- [ ] Implement Ideas CRUD endpoints
+- [ ] Implement `checkMillionDollarIdea` middleware
+- [ ] Implement Meetings GET, POST and DELETE endpoints
+- [ ] Run and review the automated test suite
+- [ ] Implement optional Minion Work CRUD endpoints
+- [ ] Complete final testing and documentation
+
+### Current Status
+
+The Minions API supports creating, retrieving, updating and deleting records through the existing frontend.
+
+The Ideas, Meetings and optional Work endpoints are still under development.
+
+### Technology Stack
+
+- Node.js
+- Express.js
+- JavaScript
+- React and Redux (provided frontend)
+- In-memory database using JavaScript objects and arrays
+- Mocha testing framework
+
+### Development Notes
+
+The project uses an in-memory database that resets when the server restarts. This is a learning project and does not currently provide persistent storage.
+
+The frontend was provided as part of Codecademy's starter project. The backend API is being implemented as part of the learning exercise.
+
+---
+
 ## Project Overview
 
 In this project, you will create an entire API to serve information to a Boss Machine, a unique management application for today's most accomplished (evil) entrepreneurs. You will create routes to manage your 'minions', your brilliant 'million dollar ideas', and to handle all the annoying meetings that keep getting added to your busy schedule.

@@ -43,6 +43,7 @@ export const createMinionThunk = minion => dispatch => {
 }
 
 export const updateMinionThunk = minion => dispatch => {
+  console.log('Minion being updated:', minion);
   axios.put(`http://localhost:4001/api/minions/${minion.id}`, minion)
   .then(res => res.data)
   .then(updatedMinion => {
