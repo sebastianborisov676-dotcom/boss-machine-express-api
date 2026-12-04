@@ -20,7 +20,7 @@ apiRouter.get('/minions/:minionId', (req, res) => {
 apiRouter.post('/minions', (req, res) => {
     const newMinion = addToDatabase('minions', req.body);
     if (!newMinion) {
-        return res.status(404).send();
+        return res.status(400).send();
     }
 
     res.status(201).send(newMinion);
@@ -45,5 +45,48 @@ apiRouter.delete('/minions/:minionId', (req, res) => {
 
     res.status(204).send();
 })
+
+apiRouter.get('/ideas', (req, res) => {
+    const ideas = getAllFromDatabase('ideas');
+    res.send(ideas);
+})
+
+apiRouter.get('/ideas/:ideaId', (req, res) => {
+    const idea = getFromDatabaseById('ideas', req.params.ideaId);
+    if (!idea) {
+        return res.status(404).send();
+    }
+
+    res.status(200).send(idea);
+})
+
+apiRouter.post('/ideas', (req,res) => {
+    const newIdea = addToDatabase('ideas', req.body);
+    if (!newIdea) {
+        return res.status(400).send();
+    }
+
+    res.status(201).send(newIdea);
+});
+
+apiRouter.put('/ideas/:ideaId', (req, res) => {
+    const updatedData = {...req.body, id: req.params.ideaId};
+    const updatedIdea = updateInstanceInDatabase('ideas', updatedData);
+    if (!updatedIdea) {
+        return res.status(404).send();
+    }
+
+    res.status(200).send(updatedIdea);
+});
+
+apiRouter.delete('/ideas/:ideaId', (req, res) => {
+    const deletedIdea = deleteFromDatabasebyId('ideas', req.params.ideaId);
+    if (!deletedIdea) {
+        return res.status(404).send();
+    }
+
+    res.status(204).send();
+});
+
 
 module.exports = apiRouter;

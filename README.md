@@ -16,10 +16,16 @@ A RESTful API development project using Node.js and Express, based on Codecademy
 - [x] Implement PUT `/api/minions/:minionId`
 - [x] Implement DELETE `/api/minions/:minionId`
 - [x] Manually test Minions CRUD through the frontend
+- [x] Implement GET `/api/ideas`
+- [x] Implement GET `/api/ideas/:ideaId`
+- [x] Implement POST `/api/ideas`
+- [x] Implement PUT `/api/ideas/:ideaId`
+- [x] Implement DELETE `/api/ideas/:ideaId`
+- [x] Verify all Minions and Ideas CRUD automated tests
 
 ### Remaining Tasks
 
-- [ ] Implement Ideas CRUD endpoints
+- [ ] Implement and integrate `checkMillionDollarIdea` middleware
 - [ ] Implement `checkMillionDollarIdea` middleware
 - [ ] Implement Meetings GET, POST and DELETE endpoints
 - [ ] Run and review the automated test suite
@@ -28,9 +34,11 @@ A RESTful API development project using Node.js and Express, based on Codecademy
 
 ### Current Status
 
-The Minions API supports creating, retrieving, updating and deleting records through the existing frontend.
+The Minions and Ideas REST API endpoints are implemented and tested, supporting creation, retrieval, updates and deletion.
 
-The Ideas, Meetings and optional Work endpoints are still under development.
+The automated test suite currently reports **32 passing, 11 failing and 18 pending**. All Minions and Ideas CRUD tests pass. The remaining failures relate to the unfinished Million Dollar Idea middleware and Meetings API.
+
+The optional Minion Work API remains pending.
 
 ### Technology Stack
 
