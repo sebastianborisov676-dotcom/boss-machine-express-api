@@ -2,6 +2,7 @@ const express = require('express');
 const apiRouter = express.Router();
 
 const { getAllFromDatabase, getFromDatabaseById, addToDatabase, updateInstanceInDatabase, deleteFromDatabasebyId } = require('./db.js');
+const checkMillionDollarIdea = require('./checkMillionDollarIdea.js');
 
 apiRouter.get('/minions', (req, res) => {
     const minions = getAllFromDatabase('minions');
@@ -60,7 +61,7 @@ apiRouter.get('/ideas/:ideaId', (req, res) => {
     res.status(200).send(idea);
 })
 
-apiRouter.post('/ideas', (req,res) => {
+apiRouter.post('/ideas', checkMillionDollarIdea, (req, res) => {
     const newIdea = addToDatabase('ideas', req.body);
     if (!newIdea) {
         return res.status(400).send();
@@ -69,7 +70,16 @@ apiRouter.post('/ideas', (req,res) => {
     res.status(201).send(newIdea);
 });
 
-apiRouter.put('/ideas/:ideaId', (req, res) => {
+const checkIdeaExists = (req, res, next) => {
+    const idea = getFromDatabaseById('ideas', req.params.ideaId);
+    if (!idea) {
+        return res.status(404).send();
+    }
+
+    next();
+}
+
+apiRouter.put('/ideas/:ideaId', checkIdeaExists, checkMillionDollarIdea, (req, res) => {
     const updatedData = {...req.body, id: req.params.ideaId};
     const updatedIdea = updateInstanceInDatabase('ideas', updatedData);
     if (!updatedIdea) {

@@ -4,6 +4,14 @@
 
 A RESTful API development project using Node.js and Express, based on Codecademy's Boss Machine starter application.
 
+### Milestone 4 — Million Dollar Idea Middleware ✅
+
+- Implemented reusable Express middleware to validate projected idea revenue.
+- Rejects ideas with missing, invalid, or insufficient financial values.
+- Integrated validation into Ideas POST and PUT endpoints.
+- Added existence-check middleware before PUT validation to preserve correct 404 responses.
+- Verified all Minions, Ideas, and middleware tests pass (38 passing).
+
 ### Completed
 
 - [x] Configure the Express server on port 4001
@@ -22,23 +30,25 @@ A RESTful API development project using Node.js and Express, based on Codecademy
 - [x] Implement PUT `/api/ideas/:ideaId`
 - [x] Implement DELETE `/api/ideas/:ideaId`
 - [x] Verify all Minions and Ideas CRUD automated tests
+- [x] Implement and integrate `checkMillionDollarIdea` middleware
+
 
 ### Remaining Tasks
 
-- [ ] Implement and integrate `checkMillionDollarIdea` middleware
-- [ ] Implement `checkMillionDollarIdea` middleware
 - [ ] Implement Meetings GET, POST and DELETE endpoints
-- [ ] Run and review the automated test suite
 - [ ] Implement optional Minion Work CRUD endpoints
 - [ ] Complete final testing and documentation
 
 ### Current Status
 
-The Minions and Ideas REST API endpoints are implemented and tested, supporting creation, retrieval, updates and deletion.
+The Minions and Ideas REST API endpoints are implemented and tested.
+The Million Dollar Idea middleware is integrated with POST and PUT requests.
 
-The automated test suite currently reports **32 passing, 11 failing and 18 pending**. All Minions and Ideas CRUD tests pass. The remaining failures relate to the unfinished Million Dollar Idea middleware and Meetings API.
+The automated test suite currently reports **38 passing, 5 failing and
+18 pending**. All completed functionality passes.
 
-The optional Minion Work API remains pending.
+The five remaining failures belong to the unfinished Meetings API.
+The 18 pending tests cover the optional Minion Work API.
 
 ### Technology Stack
 
