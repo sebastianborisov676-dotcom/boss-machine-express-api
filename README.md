@@ -4,6 +4,39 @@
 
 A RESTful API development project using Node.js and Express, based on Codecademy's Boss Machine starter application.
 
+
+### Milestone 1 — Express Server Setup ✅
+
+- Configured the Node.js and Express application.
+- Set up the server on port 4001.
+- Configured CORS and JSON request-body parsing.
+- Mounted the API router under `/api`.
+- Configured Express to serve the frontend and static assets.
+- Verified the application runs locally.
+
+
+### Milestone 2 — Minions CRUD API ✅
+
+- Implemented GET `/api/minions` to retrieve all minions.
+- Implemented GET `/api/minions/:minionId` to retrieve an individual minion.
+- Implemented POST `/api/minions` to create new minions.
+- Implemented PUT `/api/minions/:minionId` to update existing minions.
+- Implemented DELETE `/api/minions/:minionId` to remove minions.
+- Added appropriate HTTP status codes and error handling.
+- Verified Minions functionality through automated tests and the frontend.
+
+
+### Milestone 3 — Ideas CRUD API ✅
+
+- Implemented GET `/api/ideas` to retrieve all ideas.
+- Implemented GET `/api/ideas/:ideaId` to retrieve an individual idea.
+- Implemented POST `/api/ideas` to create new ideas.
+- Implemented PUT `/api/ideas/:ideaId` to update existing ideas.
+- Implemented DELETE `/api/ideas/:ideaId` to remove ideas.
+- Added validation and error handling using HTTP status codes.
+- Verified Ideas CRUD functionality with automated tests.
+
+
 ### Milestone 4 — Million Dollar Idea Middleware ✅
 
 - Implemented reusable Express middleware to validate projected idea revenue.
@@ -11,6 +44,16 @@ A RESTful API development project using Node.js and Express, based on Codecademy
 - Integrated validation into Ideas POST and PUT endpoints.
 - Added existence-check middleware before PUT validation to preserve correct 404 responses.
 - Verified all Minions, Ideas, and middleware tests pass (38 passing).
+
+
+### Milestone 5 — Meetings API ✅
+
+- Implemented GET `/api/meetings` to retrieve all meetings.
+- Implemented POST `/api/meetings` using the provided `createMeeting()` helper.
+- Implemented DELETE `/api/meetings` to clear all meetings.
+- Verified all 43 required automated tests pass.
+- The 18 optional Minion Work tests remain pending.
+
 
 ### Completed
 
@@ -31,24 +74,37 @@ A RESTful API development project using Node.js and Express, based on Codecademy
 - [x] Implement DELETE `/api/ideas/:ideaId`
 - [x] Verify all Minions and Ideas CRUD automated tests
 - [x] Implement and integrate `checkMillionDollarIdea` middleware
+- [x] Implement GET `/api/meetings`
+- [x] Implement POST `/api/meetings`
+- [x] Implement DELETE `/api/meetings`
+- [x] Verify Meetings functionality through the frontend
 
 
 ### Remaining Tasks
 
-- [ ] Implement Meetings GET, POST and DELETE endpoints
 - [ ] Implement optional Minion Work CRUD endpoints
 - [ ] Complete final testing and documentation
 
+
 ### Current Status
 
-The Minions and Ideas REST API endpoints are implemented and tested.
-The Million Dollar Idea middleware is integrated with POST and PUT requests.
+All required REST API endpoints for Minions, Ideas, and Meetings
+have been implemented and tested.
 
-The automated test suite currently reports **38 passing, 5 failing and
-18 pending**. All completed functionality passes.
+The Million Dollar Idea middleware is integrated with Ideas
+POST and PUT requests.
 
-The five remaining failures belong to the unfinished Meetings API.
-The 18 pending tests cover the optional Minion Work API.
+The automated test suite currently reports:
+
+- **43 passing**
+- **0 failing**
+- **18 pending** (optional Minion Work API)
+
+All required functionality has passed automated testing.
+The Meetings API has also been verified through the frontend.
+
+Next: Implement the optional Minion Work CRUD endpoints.
+
 
 ### Technology Stack
 
@@ -59,6 +115,7 @@ The 18 pending tests cover the optional Minion Work API.
 - In-memory database using JavaScript objects and arrays
 - Mocha testing framework
 
+
 ### Development Notes
 
 The project uses an in-memory database that resets when the server restarts. This is a learning project and does not currently provide persistent storage.
@@ -66,6 +123,7 @@ The project uses an in-memory database that resets when the server restarts. Thi
 The frontend was provided as part of Codecademy's starter project. The backend API is being implemented as part of the learning exercise.
 
 ---
+
 
 ## Project Overview
 
@@ -78,6 +136,7 @@ You can view a video demonstration of the final app here:
  The markdown processor does not support the video tag.
 </video>
 
+
 ## How to Begin
 
 To start, download the starting code for this project <a href="https://s3.amazonaws.com/codecademy-content/PRO/skill-paths/backend-javascript/projects/boss-machine/project-4-boss-machine-start.zip" target="_blank">here</a>. After downloading the zip folder, double click it to uncompress it and access the contents.
@@ -86,9 +145,11 @@ Once you have the project downloaded, you'll need to run some terminal commands 
 
 To see the application in its initial, non-working state, simply open **index.html** in a web browser. You should use [Google Chrome](https://www.google.com/chrome/browser/desktop/index.html) (at least version 60) or [Firefox](https://www.mozilla.org/en-US/firefox/new/) (at least version 55). The links above will let you download the latest release of either browser if you do not have it or are unsure of which version you're running.
 
+
 ## Implementation Details
 
 To complete the project, you will need to complete code in a few sections of the project. Generally, you will not have to touch anything inside the **browser**, **public**, or **node_modules** folders unless you know some React and HTML/CSS and want to customize the look of the Boss Machine. Before doing any of that, however, let's focus on getting the API server up and running:
+
 
 ### Server Boilerplate
 
@@ -101,10 +162,12 @@ In **server.js**, you will see some boilerplate code, but the server is missing 
 
 Take note of the comments in **server.js**, as your code needs to fit into specific places around the existing boilerplate.
 
+
 ### API Routes
 
 - Your routes should live inside the **server** folder. The file and router structure is up to you, the testing suite will only test whether your API endpoints work as intended, not how you nest your code!
 - Your 'database' exists in **server/db.js**. The beginning database will be seeded every time the server is restarted. There is more information on working with the database and the helper functions it exports below.
+
 
 #### Routes Required
 
@@ -128,6 +191,7 @@ Take note of the comments in **server.js**, as your code needs to fit into speci
 For all `/api/minions` and `/api/ideas routes`, any POST or PUT requests will send their new/updated resources in the request body. POST request bodies will not have an `id` property, you will have to set it based on the next id in sequence.
 
 For `/api/meetings` POST route, no request body is necessary, as meetings are generated automatically by the server upon request. Use the provided `createMeeting` function exported from **db.js** to create a new meeting object.
+
 
 ### Working with the 'Database'
 
@@ -157,6 +221,7 @@ The **server/db.js** file exports helper functions for working with the database
 
 - Takes only the single argument for model name. Deletes all elements from the proper model and returns a new, empty array. You will only need to use this function for a /api/meetings route.
 
+
 #### Schemas
 
 - Minion:
@@ -178,9 +243,11 @@ The **server/db.js** file exports helper functions for working with the database
 
 Take note that many values that could be numbers are in fact strings. Since we are writing an API, we can't trust that data is always provided by a client. You may need to transform between String and Number JavaScript types in order to provide full functionality in your API.
 
+
 ### Custom Middleware
 
 - You will create a custom middleware function `checkMillionDollarIdea` that will come in handy in some /api/ideas routes. Write this function in the **server/checkMillionDollarIdea.js** file. This function will make sure that any new or updated ideas are still worth at least one million dollars! The total value of an idea is the product of its `numWeeks` and `weeklyRevenue` properties.
+
 
 ### Bonus
 
@@ -205,6 +272,7 @@ Routes required:
 To work on the bonus with tests, you will need to remove their pending status. Open the **test/test.js** and edit that begins the /api/minions/:minionId/work routes tests. It should start with `xdescribe(` around line 689 of the test file. If you delete the `x` (so that the line simply starts with `describe(` and save the test file before re-running, your bonus tests will now be active.
 
 In order to fully implement these routes, the database helper functions may not provide all the functionality that you need, and you may need to use router parameters or other methods to attach the `minionId` properties correctly and handle the edge cases property. Good luck!
+
 
 ## Testing
 
