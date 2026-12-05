@@ -54,6 +54,17 @@ A RESTful API development project using Node.js and Express, based on Codecademy
 - Verified all 43 required automated tests pass.
 - The 18 optional Minion Work tests remain pending.
 
+### Milestone 6 — Minion Work CRUD API ✅
+
+- Implemented GET `/api/minions/:minionId/work`.
+- Implemented POST `/api/minions/:minionId/work`.
+- Implemented PUT `/api/minions/:minionId/work/:workId`.
+- Implemented DELETE `/api/minions/:minionId/work/:workId`.
+- Added validation for nonexistent minions and work records.
+- Added ownership checks to prevent updating or deleting another minion's work.
+- Enabled the optional Work API tests.
+- Verified all 61 automated tests pass.
+
 
 ### Completed
 
@@ -78,32 +89,43 @@ A RESTful API development project using Node.js and Express, based on Codecademy
 - [x] Implement POST `/api/meetings`
 - [x] Implement DELETE `/api/meetings`
 - [x] Verify Meetings functionality through the frontend
+- [x] Implement GET `/api/minions/:minionId/work`
+- [x] Implement POST `/api/minions/:minionId/work`
+- [x] Implement PUT `/api/minions/:minionId/work/:workId`
+- [x] Implement DELETE `/api/minions/:minionId/work/:workId`
+- [x] Enable and pass all 18 optional Work API tests
+- [x] Verify all 61 automated tests pass
+
 
 
 ### Remaining Tasks
 
-- [ ] Implement optional Minion Work CRUD endpoints
-- [ ] Complete final testing and documentation
+- [ ] Complete final frontend integration testing
+- [ ] Review API error handling and edge cases
+- [ ] Complete final documentation and project verification
+
 
 
 ### Current Status
 
-All required REST API endpoints for Minions, Ideas, and Meetings
-have been implemented and tested.
+All required and optional REST API endpoints for Minions,
+Ideas, Meetings, and Minion Work have been implemented.
 
-The Million Dollar Idea middleware is integrated with Ideas
-POST and PUT requests.
+The Million Dollar Idea middleware is integrated with
+Ideas POST and PUT requests.
 
 The automated test suite currently reports:
 
-- **43 passing**
+- **61 passing**
 - **0 failing**
-- **18 pending** (optional Minion Work API)
+- **0 pending**
 
-All required functionality has passed automated testing.
-The Meetings API has also been verified through the frontend.
+All 18 optional Minion Work tests have been enabled and passed.
 
-Next: Implement the optional Minion Work CRUD endpoints.
+The remaining work is final frontend integration testing,
+error-handling review, and project documentation.
+
+Next: Milestone 7 — Final Testing & Documentation.
 
 
 ### Technology Stack
